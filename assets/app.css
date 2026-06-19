@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+:root {
+  /* themable surfaces — light */
+  --background: #ffffff;
+  --foreground: #2f3033;
+  --surface: #f4f5f5; /* neutral-100 content area / body bg */
+  --card: #ffffff;
+  --card-foreground: #2f3033;
+  --popover: #ffffff;
+  --popover-foreground: #2f3033;
+  --secondary: #f4f5f5;
+  --secondary-foreground: #2f3033;
+  --muted: #f4f5f5;
+  --muted-foreground: #696b72; /* neutral-500 */
+  --accent: #fff8f5; /* brand-100 tint — used for select-item / outline hover */
+  --accent-foreground: #e25718; /* brand-600 */
+  --border: #eaeaeb; /* neutral-200 */
+  --border-hover: #bfc0c4; /* neutral-300 */
+  --input: #eaeaeb;
+  --placeholder: #bfc0c4;
+  --running-bg: #fff8f5; /* brand-100 tint while timer is active */
+  --running-border: #ffeae0; /* brand-200 */
+
+  /* brand + status — constant across schemes */
+  --primary: #ff6d2a; /* brand-500 */
+  --primary-foreground: #ffffff;
+  --destructive: #e81b2f;
+  --ring: #ff6d2a;
+
+  --radius: 4px; /* matches DM3 controls */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #2f3033;
+    --foreground: #ffffff;
+    --surface: #4c4d52; /* neutral-600 */
+    --card: #2f3033;
+    --card-foreground: #ffffff;
+    --popover: #2f3033;
+    --popover-foreground: #ffffff;
+    --secondary: #4c4d52;
+    --secondary-foreground: #ffffff;
+    --muted: #4c4d52;
+    --muted-foreground: #bfc0c4; /* neutral-300 */
+    --accent: #4c4d52;
+    --accent-foreground: #ffffff;
+    --border: #292524; /* stone-800 */
+    --border-hover: #44403c; /* stone-700 */
+    --input: #292524;
+    --placeholder: #95979d; /* neutral-400 */
+    --running-bg: #4c4d52;
+    --running-border: #292524;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-placeholder: var(--placeholder);
+  --color-running: var(--running-bg);
+  --color-running-border: var(--running-border);
+
+  /* constant brand scale + status */
+  --color-brand-100: #fff8f5;
+  --color-brand-200: #ffeae0;
+  --color-brand-500: #ff6d2a;
+  --color-brand-600: #e25718;
+  --color-danger: #e81b2f;
+  --color-danger-600: #c81526;
+  --color-success: #22c55e;
+
+  --font-sans:
+    "sofia-pro", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* controls 4px, cards 8px */
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-surface text-foreground font-sans;
+    font-size: 14px; /* base body text; root stays 16px so rem utilities = original px */
+  }
+}
