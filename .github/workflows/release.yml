@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+env:
+  WXT_PUBLIC_LOCAL_FRONTEND: http://localhost:3001
+  WXT_PUBLIC_LOCAL_API: http://localhost:3000/api/v2
+  WXT_PUBLIC_DEPLOYED_FRONTEND: ${{ secrets.WXT_PUBLIC_DEPLOYED_FRONTEND }}
+  WXT_PUBLIC_DEPLOYED_API: ${{ secrets.WXT_PUBLIC_DEPLOYED_API }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 23
+          cache: npm
+
+      - run: npm ci
+
+      - name: Sync manifest version to tag
+        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
+
+      - name: Build & zip
+        run: npm run zip
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" .output/*.zip --title "$GITHUB_REF_NAME" --generate-notes
