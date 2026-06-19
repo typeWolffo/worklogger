@@ -1,0 +1,8 @@
+.output
+.wxt
+node_modules
+package-lock.json
+stats.html
+
+# Tailwind v4 entry — uses @theme / @custom-variant / @apply directives
+assets/app.css
